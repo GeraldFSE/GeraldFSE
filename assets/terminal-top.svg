@@ -1,22 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1419" viewBox="0 0 900 1419" role="img" aria-labelledby="title description" font-family="'SF Mono','Fira Code',Consolas,Menlo,monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="843" viewBox="0 0 900 843" role="img" aria-labelledby="title description" font-family="'SF Mono','Fira Code',Consolas,Menlo,monospace">
 <title id="title">GeraldFSE — terminal profile</title>
 <desc id="description">I’m a Computer Science student at NUS, graduating in 2029. I learn best by building. So far, that’s meant creating apps, exploring machine learning, and joining hackathons. I’m still discovering where I want to specialise, and I enjoy getting to try different sides of computer science.
 ~/experience DSO · ML Research Intern: Reinforcement learning reward function tuning.
 
-Zig · Software Engineer Intern: Integration tests and data dashboards.
-~/projects Kelger: Collaborative system modelling and simulation.
-
-SpendSnap: AI-assisted expense tracking and shared budgets.
-
-Budget Tracker: Spending insights, monthly budgets and charts.
-~/techstack | Area | Technologies |
-| --- | --- |
-| Languages | Python, Java, TypeScript, JavaScript, SQL |
-| Web &amp; mobile | React, Next.js, React Native, Expo, Tailwind CSS, React Flow |
-| Backend &amp; databases | Flask, Firebase, SQLite, Redis |
-| AI &amp; data | Gymnasium, PPO, OpenAI API, Power BI, Chart.js |
-| Tools &amp; testing | Git, GitHub, Vitest, JUnit |</desc>
-<rect width="900" height="1419" rx="12" fill="#0d1117" stroke="#30363d"/>
+Zig · Software Engineer Intern: Integration tests and data dashboards.</desc>
+<rect width="900" height="843" rx="12" fill="#0d1117" stroke="#30363d"/>
 <path d="M0 12a12 12 0 0 1 12-12h876a12 12 0 0 1 12 12v28H0z" fill="#161b22"/>
 <circle cx="26" cy="20" r="7" fill="#ff5f56"/><circle cx="50" cy="20" r="7" fill="#ffbd2e"/><circle cx="74" cy="20" r="7" fill="#27c93f"/>
 <text x="300" y="25" fill="#a5afbd" font-size="13">GeraldFSE@github: ~ — zsh</text>
@@ -47,24 +35,4 @@ Budget Tracker: Spending insights, monthly budgets and charts.
 <text x="345.09999999999997" y="742" fill="#d8dee9" font-size="17">: Integration tests and data dashboards.</text>
 <rect x="34" y="774" width="832" height="39" rx="6" fill="#3fb950" fill-opacity="0.12"/>
 <text x="48" y="799" fill="#3fb950" font-size="17" font-weight="700">GeraldFSE@github: cat ~/projects</text>
-<a href="https://github.com/GeraldFSE/Kelger"><text x="34" y="845" fill="#3fb950" font-size="17" font-weight="700">Kelger</text></a>
-<text x="96.22" y="845" fill="#d8dee9" font-size="17">: Collaborative system modelling and simulation.</text>
-<a href="https://github.com/GeraldFSE/SpendSnap"><text x="34" y="886" fill="#3fb950" font-size="17" font-weight="700">SpendSnap</text></a>
-<text x="127.33" y="886" fill="#d8dee9" font-size="17">: AI-assisted expense tracking and shared budgets.</text>
-<a href="https://github.com/GeraldFSE/CS50x-Final-Project"><text x="34" y="927" fill="#3fb950" font-size="17" font-weight="700">Budget Tracker</text></a>
-<text x="179.18" y="927" fill="#d8dee9" font-size="17">: Spending insights, monthly budgets and charts.</text>
-<rect x="34" y="959" width="832" height="39" rx="6" fill="#3fb950" fill-opacity="0.12"/>
-<text x="48" y="984" fill="#3fb950" font-size="17" font-weight="700">GeraldFSE@github: cat ~/techstack</text>
-<text x="34" y="1030" fill="#3fb950" font-size="17" font-weight="700">Languages</text>
-<text x="50" y="1057" fill="#d8dee9" font-size="17">Python, Java, TypeScript, JavaScript, SQL</text>
-<text x="34" y="1098" fill="#3fb950" font-size="17" font-weight="700">Web &amp; mobile</text>
-<text x="50" y="1125" fill="#d8dee9" font-size="17">React, Next.js, React Native, Expo, Tailwind CSS, React Flow</text>
-<text x="34" y="1166" fill="#3fb950" font-size="17" font-weight="700">Backend &amp; databases</text>
-<text x="50" y="1193" fill="#d8dee9" font-size="17">Flask, Firebase, SQLite, Redis</text>
-<text x="34" y="1234" fill="#3fb950" font-size="17" font-weight="700">AI &amp; data</text>
-<text x="50" y="1261" fill="#d8dee9" font-size="17">Gymnasium, PPO, OpenAI API, Power BI, Chart.js</text>
-<text x="34" y="1302" fill="#3fb950" font-size="17" font-weight="700">Tools &amp; testing</text>
-<text x="50" y="1329" fill="#d8dee9" font-size="17">Git, GitHub, Vitest, JUnit</text>
-<text x="34" y="1370" fill="#3fb950" font-size="17" font-weight="700">GeraldFSE@github:~$</text>
-<rect x="241.4" y="1353" width="10" height="20" fill="#3fb950"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>
 </svg>

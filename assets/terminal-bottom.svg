@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="493" viewBox="0 0 900 493" role="img" aria-labelledby="title description" font-family="'SF Mono','Fira Code',Consolas,Menlo,monospace">
+<title id="title">GeraldFSE — tech stack</title>
+<desc id="description">~/techstack | Area | Technologies |
+| --- | --- |
+| Languages | Python, Java, TypeScript, JavaScript, SQL |
+| Web &amp; mobile | React, Next.js, React Native, Expo, Tailwind CSS, React Flow |
+| Backend &amp; databases | Flask, Firebase, SQLite, Redis |
+| AI &amp; data | Gymnasium, PPO, OpenAI API, Power BI, Chart.js |
+| Tools &amp; testing | Git, GitHub, Vitest, JUnit |</desc>
+<rect width="900" height="493" rx="12" fill="#0d1117" stroke="#30363d"/>
+
+<rect x="34" y="33" width="832" height="39" rx="6" fill="#3fb950" fill-opacity="0.12"/>
+<text x="48" y="58" fill="#3fb950" font-size="17" font-weight="700">GeraldFSE@github: cat ~/techstack</text>
+<text x="34" y="104" fill="#3fb950" font-size="17" font-weight="700">Languages</text>
+<text x="50" y="131" fill="#d8dee9" font-size="17">Python, Java, TypeScript, JavaScript, SQL</text>
+<text x="34" y="172" fill="#3fb950" font-size="17" font-weight="700">Web &amp; mobile</text>
+<text x="50" y="199" fill="#d8dee9" font-size="17">React, Next.js, React Native, Expo, Tailwind CSS, React Flow</text>
+<text x="34" y="240" fill="#3fb950" font-size="17" font-weight="700">Backend &amp; databases</text>
+<text x="50" y="267" fill="#d8dee9" font-size="17">Flask, Firebase, SQLite, Redis</text>
+<text x="34" y="308" fill="#3fb950" font-size="17" font-weight="700">AI &amp; data</text>
+<text x="50" y="335" fill="#d8dee9" font-size="17">Gymnasium, PPO, OpenAI API, Power BI, Chart.js</text>
+<text x="34" y="376" fill="#3fb950" font-size="17" font-weight="700">Tools &amp; testing</text>
+<text x="50" y="403" fill="#d8dee9" font-size="17">Git, GitHub, Vitest, JUnit</text>
+<text x="34" y="444" fill="#3fb950" font-size="17" font-weight="700">GeraldFSE@github:~$</text>
+<rect x="241.4" y="427" width="10" height="20" fill="#3fb950"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>
+</svg>
