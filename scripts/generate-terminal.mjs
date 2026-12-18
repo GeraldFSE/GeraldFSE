@@ -200,17 +200,14 @@ const topSvg = buildTop(beforeSections, projectsSection);
 const projectCards = parseProjects(projectsSection).map(p => ({ ...p, file: `assets/project-${slug(p.label)}.svg`, svg: buildProjectCard(p) }));
 const bottomSvg = buildBottom(afterSections);
 const linkButtons = (config.introLinks ?? []).map(l => ({ ...l, file: `assets/link-${slug(l.label)}.svg`, svg: buildLinkButton(l) }));
-const projectsHtml = projectCards.length
-  ? `\n<p>\n${projectCards.map(p => `  <a href="${esc(p.url)}"><img src="${p.file}" alt="${esc(p.label)}: ${esc(p.description)}" width="100%" /></a>`).join('\n')}\n</p>\n`
-  : '';
+const projectTags = projectCards.map(
+  p => `<a href="${esc(p.url)}"><img src="${p.file}" alt="${esc(p.label)}: ${esc(p.description)}" width="100%" /></a>`
+).join('');
 const buttonRowHtml = linkButtons.length
-  ? `\n<p>\n${linkButtons.map(b => `  <a href="${esc(b.url)}"><img src="${b.file}" alt="${esc(b.label)}" height="38" /></a>`).join('\n')}\n</p>\n`
-  : '';
+  ? `\n\n<p>\n${linkButtons.map(b => `  <a href="${esc(b.url)}"><img src="${b.file}" alt="${esc(b.label)}" height="38" /></a>`).join('\n')}\n</p>\n`
+  : '\n';
 const readme = `<!-- Generated from profile.json by scripts/generate-terminal.mjs. -->
-<img src="assets/terminal-top.svg" alt="${esc(config.username)} — terminal profile, experience and projects header." width="100%" />
-${projectsHtml}
-<img src="assets/terminal-bottom.svg" alt="${esc(config.username)} — tech stack." width="100%" />
-${buttonRowHtml}`;
+<p><img src="assets/terminal-top.svg" alt="${esc(config.username)} — terminal profile, experience and projects header." width="100%" />${projectTags}<img src="assets/terminal-bottom.svg" alt="${esc(config.username)} — tech stack." width="100%" /></p>${buttonRowHtml}`;
 await rm(new URL('../assets/terminal.svg', import.meta.url), { force: true });
 await writeFile(new URL('../assets/terminal-top.svg', import.meta.url), topSvg + '\n');
 for (const card of projectCards) {
