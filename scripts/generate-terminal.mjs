@@ -94,7 +94,28 @@ function markdown(body) {
 function slug(label) {
   return String(label).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'link';
 }
-function build() {
+function wrapSvg(height, title, description, body, { chrome = false } = {}) {
+  const header = chrome
+    ? `<path d="M0 12a12 12 0 0 1 12-12h876a12 12 0 0 1 12 12v28H0z" fill="#161b22"/>
+<circle cx="26" cy="20" r="7" fill="#ff5f56"/><circle cx="50" cy="20" r="7" fill="#ffbd2e"/><circle cx="74" cy="20" r="7" fill="#27c93f"/>
+${text(`${config.username}@github: ~ — zsh`, 300, 25, { color: MUTED, size: 13 })}`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}" role="img" aria-labelledby="title description" font-family="'SF Mono','Fira Code',Consolas,Menlo,monospace">
+<title id="title">${esc(title)}</title>
+<desc id="description">${esc(description)}</desc>
+<rect width="${W}" height="${height}" rx="12" fill="#0d1117" stroke="#30363d"/>
+${header}
+${body}
+</svg>`;
+}
+function parseProjects(section) {
+  if (!section) return [];
+  return section.markdown.split(/\n\s*\n/).map(block => {
+    const m = block.match(/^\[([^\]]+)\]\(([^)]+)\): (.+)$/);
+    return m ? { label: m[1], url: m[2], description: m[3] } : null;
+  }).filter(Boolean);
+}
+function buildTop(beforeSections, projectsSection) {
   parts = []; y = 64;
   command('cat ~/whoami');
   const hasArt = config.art !== 'none';
@@ -113,22 +134,47 @@ function build() {
   y += 49;
   if (config.intro) paragraph(plain(config.intro));
   if (config.plan?.length) { command('cat ~/.plan'); config.plan.forEach(l => paragraph(l)); }
-  for (const section of config.sections ?? []) { command(`cat ${section.title}`); markdown(section.markdown); }
+  for (const section of beforeSections) { command(`cat ${section.title}`); markdown(section.markdown); }
+  if (projectsSection) { command(`cat ${projectsSection.title}`); y -= 12; }
+  const desc = plain([config.intro, ...beforeSections.map(s => s.title + ' ' + s.markdown)].join('\n'));
+  return wrapSvg(y + 10, `${config.username} — terminal profile`, desc, parts.join('\n'), { chrome: true });
+}
+function buildProjectCard(proj) {
+  const maxWidth = W - PAD * 2 - 28;
+  const singleLine = wrap(`${proj.label}: ${proj.description}`, maxWidth).length === 1;
+  const body = [];
+  let H;
+  if (singleLine) {
+    H = 54;
+    body.push(text(proj.label, PAD, 33, { color: config.accent, bold: true }));
+    body.push(text(`: ${proj.description}`, PAD + proj.label.length * SIZE * 0.61, 33));
+    body.push(text('↗', W - PAD - 12, 33, { color: config.accent, bold: true }));
+  } else {
+    let py = 33;
+    body.push(text(`${proj.label}:`, PAD, py, { color: config.accent, bold: true }));
+    body.push(text('↗', W - PAD - 12, py, { color: config.accent, bold: true }));
+    py += LINE;
+    for (const line of wrap(proj.description, maxWidth)) {
+      body.push(text(line, PAD, py));
+      py += LINE;
+    }
+    H = py - 8;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(proj.label)}: ${esc(proj.description)}" font-family="'SF Mono','Fira Code',Consolas,Menlo,monospace">
+<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="#0d1117"/>
+<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${config.accent}" fill-opacity="0.05" stroke="${config.accent}" stroke-opacity="0.4" stroke-width="1"/>
+${body.join('\n')}
+</svg>`;
+}
+function buildBottom(afterSections) {
+  parts = []; y = 42;
+  for (const section of afterSections) { command(`cat ${section.title}`); markdown(section.markdown); }
   if (config.attribution) paragraph(`Terminal artwork adapted from ${config.attribution.label}.`, { color: MUTED, size: 14, gap: 14 });
   paragraph(`${config.username}@github:~$`, { color: config.accent, bold: true, gap: 0 });
   const cursorX = PAD + (`${config.username}@github:~$`.length + 1) * SIZE * 0.61;
   parts.push(`<rect x="${cursorX}" y="${y - LINE - 17}" width="10" height="20" fill="${config.accent}"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>`);
-  const H = y + 22;
-  const desc = plain([config.intro, ...(config.sections ?? []).map(s => s.title + ' ' + s.markdown)].join('\n'));
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title description" font-family="'SF Mono','Fira Code',Consolas,Menlo,monospace">
-<title id="title">${esc(config.username)} — terminal profile</title>
-<desc id="description">${esc(desc)}</desc>
-<rect width="${W}" height="${H}" rx="12" fill="#0d1117" stroke="#30363d"/>
-<path d="M0 12a12 12 0 0 1 12-12h876a12 12 0 0 1 12 12v28H0z" fill="#161b22"/>
-<circle cx="26" cy="20" r="7" fill="#ff5f56"/><circle cx="50" cy="20" r="7" fill="#ffbd2e"/><circle cx="74" cy="20" r="7" fill="#27c93f"/>
-${text(`${config.username}@github: ~ — zsh`, 300, 25, { color: MUTED, size: 13 })}
-${parts.join('\n')}
-</svg>`;
+  const desc = plain(afterSections.map(s => s.title + ' ' + s.markdown).join('\n'));
+  return wrapSvg(y + 22, `${config.username} — tech stack`, desc, parts.join('\n'));
 }
 function buildLinkButton(link) {
   const labelWidth = link.label.length * 15 * 0.61;
@@ -145,29 +191,34 @@ ${text('↗', arrowX, 25, { color: config.accent, size: 15, bold: true })}
 if (!/^[a-zA-Z0-9-]+$/.test(config.username)) throw new Error('Invalid GitHub username');
 if (!/^#[0-9a-f]{6}$/i.test(config.accent)) throw new Error('Accent must be a six-digit hex color');
 if (config.art !== 'none' && !ARTS[config.art]) throw new Error('Unknown artwork');
-const svg = build();
+const sections = config.sections ?? [];
+const projIdx = sections.findIndex(s => s.title === '~/projects' && parseProjects(s).length > 0);
+const beforeSections = projIdx >= 0 ? sections.slice(0, projIdx) : sections;
+const projectsSection = projIdx >= 0 ? sections[projIdx] : null;
+const afterSections = projIdx >= 0 ? sections.slice(projIdx + 1) : [];
+const topSvg = buildTop(beforeSections, projectsSection);
+const projectCards = parseProjects(projectsSection).map(p => ({ ...p, file: `assets/project-${slug(p.label)}.svg`, svg: buildProjectCard(p) }));
+const bottomSvg = buildBottom(afterSections);
 const linkButtons = (config.introLinks ?? []).map(l => ({ ...l, file: `assets/link-${slug(l.label)}.svg`, svg: buildLinkButton(l) }));
-const linkRow = (config.introLinks ?? []).map(l => `[${l.label}](${l.url})`).join(' · ');
-const allText = [`## ${config.username}@github: cat ~/whoami`, ...config.details.map(([k, v]) => `**${k}:** ${v}`), config.intro, linkRow, ...(config.sections ?? []).map(s => `## ${config.username}@github: cat ${s.title}\n\n${s.markdown}`)].filter(Boolean).join('\n\n');
-const attribution = config.attribution ? `\n\nTerminal artwork adapted from [${config.attribution.label}](${config.attribution.url}).` : '';
+const projectsHtml = projectCards.length
+  ? `\n<p>\n${projectCards.map(p => `  <a href="${esc(p.url)}"><img src="${p.file}" alt="${esc(p.label)}: ${esc(p.description)}" width="100%" /></a>`).join('\n')}\n</p>\n`
+  : '';
 const buttonRowHtml = linkButtons.length
   ? `\n<p>\n${linkButtons.map(b => `  <a href="${esc(b.url)}"><img src="${b.file}" alt="${esc(b.label)}" height="38" /></a>`).join('\n')}\n</p>\n`
   : '';
 const readme = `<!-- Generated from profile.json by scripts/generate-terminal.mjs. -->
-<img src="assets/terminal.svg" alt="${esc(config.username)} — terminal profile with experience, projects and tech stack. Expand the text version below for accessible text and clickable links." width="100%" />
-${buttonRowHtml}
-<details>
-<summary>Text version &amp; clickable project links</summary>
-
-${allText}${attribution}
-
-</details>
-`;
-await rm(new URL('../assets/terminal-top.svg', import.meta.url), { force: true });
-await rm(new URL('../assets/terminal-bottom.svg', import.meta.url), { force: true });
-await writeFile(new URL('../assets/terminal.svg', import.meta.url), svg + '\n');
+<img src="assets/terminal-top.svg" alt="${esc(config.username)} — terminal profile, experience and projects header." width="100%" />
+${projectsHtml}
+<img src="assets/terminal-bottom.svg" alt="${esc(config.username)} — tech stack." width="100%" />
+${buttonRowHtml}`;
+await rm(new URL('../assets/terminal.svg', import.meta.url), { force: true });
+await writeFile(new URL('../assets/terminal-top.svg', import.meta.url), topSvg + '\n');
+for (const card of projectCards) {
+  await writeFile(new URL(`../${card.file}`, import.meta.url), card.svg + '\n');
+}
+await writeFile(new URL('../assets/terminal-bottom.svg', import.meta.url), bottomSvg + '\n');
 for (const btn of linkButtons) {
   await writeFile(new URL(`../${btn.file}`, import.meta.url), btn.svg + '\n');
 }
 await writeFile(new URL('../README.md', import.meta.url), readme);
-console.log(`Generated assets/terminal.svg, ${linkButtons.length} link button SVGs, and README.md`);
+console.log(`Generated assets/terminal-top.svg, ${projectCards.length} project cards, assets/terminal-bottom.svg, ${linkButtons.length} link buttons, and README.md`);
