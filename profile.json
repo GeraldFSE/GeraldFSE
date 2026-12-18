@@ -1,0 +1,57 @@
+{
+  "username": "GeraldFSE",
+  "accent": "#3fb950",
+  "art": "computer",
+  "details": [
+    [
+      "Name",
+      "Gerald Fong"
+    ],
+    [
+      "Education",
+      "Computer Science @ NUS"
+    ],
+    [
+      "Focus",
+      "Machine Learning / Software Engineering"
+    ],
+    [
+      "Languages",
+      "Python / Java / TypeScript"
+    ],
+    [
+      "Based in",
+      "Singapore"
+    ]
+  ],
+  "plan": [],
+  "intro": "I’m a **Computer Science student at NUS**, graduating in **2029**. I learn best by building. So far, that’s meant creating apps, exploring machine learning, and joining hackathons. I’m still discovering where I want to specialise, and I enjoy getting to try different sides of computer science.",
+  "sections": [
+    {
+      "title": "~/experience",
+      "markdown": "**DSO · ML Research Intern**: Reinforcement learning reward function tuning.\n\n**Zig · Software Engineer Intern**: Integration tests and data dashboards."
+    },
+    {
+      "title": "~/projects",
+      "markdown": "[Kelger](https://github.com/GeraldFSE/Kelger): Collaborative system modelling and simulation.\n\n[SpendSnap](https://github.com/GeraldFSE/SpendSnap): AI-assisted expense tracking and shared budgets.\n\n[Budget Tracker](https://github.com/GeraldFSE/CS50x-Final-Project): Spending insights, monthly budgets and charts."
+    },
+    {
+      "title": "~/techstack",
+      "markdown": "| Area | Technologies |\n| --- | --- |\n| Languages | Python, Java, TypeScript, JavaScript, SQL |\n| Web & mobile | React, Next.js, React Native, Expo, Tailwind CSS, React Flow |\n| Backend & databases | Flask, Firebase, SQLite, Redis |\n| AI & data | Gymnasium, PPO, OpenAI API, Power BI, Chart.js |\n| Tools & testing | Git, GitHub, Vitest, JUnit |"
+    }
+  ],
+  "introLinks": [
+    {
+      "label": "Portfolio",
+      "url": "https://geraldfse.github.io/"
+    },
+    {
+      "label": "Résumé",
+      "url": "https://geraldfse.github.io/Gerald_Resume.pdf"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/gerald-fong-shao-en/"
+    }
+  ]
+}
