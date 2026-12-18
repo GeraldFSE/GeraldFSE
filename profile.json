@@ -37,7 +37,7 @@
     },
     {
       "title": "~/techstack",
-      "markdown": "| Area | Technologies |\n| --- | --- |\n| Languages | Python, Java, TypeScript, JavaScript, SQL |\n| Web & mobile | React, Next.js, React Native, Expo, Tailwind CSS, React Flow |\n| Backend & databases | Flask, Firebase, SQLite, Redis |\n| AI & data | Gymnasium, PPO, OpenAI API, Power BI, Chart.js |\n| Tools & testing | Git, GitHub, Vitest, JUnit |"
+      "markdown": "| Area | Technologies |\n| --- | --- |\n| Languages | Python, Java, TypeScript, JavaScript, SQL |\n| Frontend & App Development | React, Next.js, React Native, Expo, Tailwind CSS, HTML, CSS, JavaFX, React Flow |\n| Backend & Databases | Flask, Firebase, SQLite, Redis |\n| AI & Data | Gymnasium, OpenAI API, Power BI |\n| Developer Tools & Testing | Git, GitHub, Vitest, JUnit |"
     }
   ],
   "introLinks": [
