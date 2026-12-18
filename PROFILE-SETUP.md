@@ -1,6 +1,6 @@
 # Profile editing
 
-This profile uses Termfolio's terminal SVG renderer and animated pixel artwork, adapted for a readable GitHub README. The original MIT notice is in `licenses/termfolio-MIT.txt`; the repository's existing license is unchanged.
+This profile uses Termfolio's terminal SVG renderer and animated pixel artwork, adapted for a readable GitHub README. The original Termfolio MIT notice is in `licenses/termfolio-MIT.txt`.
 
 Edit `profile.json`, then run:
 
